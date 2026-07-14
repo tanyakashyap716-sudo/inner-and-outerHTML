@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>project(innerHTML and outerHTML)</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <style>
+        body{
+            background-color: #fafaf8;
+        }
+        #main{
+            height: 800px;
+            justify-items: center;
+            font-family: 'Syne', sans-serif;
+        }
+        .headerH1{
+            font-size: 45px;
+            margin-bottom: 0px;
+        }
+        .headerPara{
+            font-size:11px;
+            text-align: justify;
+        }
+        .sectionBody{
+            border-radius: 20px;
+            background-color: #fdfdfd;
+            padding: 20px ;
+        }
+        .sectionH2{
+            justify-self: center;
+            font-size: 30px;
+        }
+        .sectionPara{
+            font-size: 13px;
+            padding: 0px 100px;
+        }
+        .sectionCon{
+            background-color: #ffffff;
+            display: grid;
+            grid-template-columns: 600px; 
+            justify-self: center;
+            gap: 20px; 
+        }
+        .firstBox{
+            border: 1px solid #eaeaea;
+            border-radius: 12px;
+            padding: 24px; 
+            background-color: #ffffff;
+        }
+        .sectionConPara{
+            font-size: 15px;
+        }
+    </style>
+
+    <div id="main">
+        <header>
+            <h1 class="headerH1">Mind In Tech</h1>
+            <p class="headerPara">Good morning. Welcome to the future of tech education.</p>
+        </header>
+        <section>
+            <div class="sectionBody">
+                <div class="sectionFirst">
+                <h2 class="sectionH2">Our Core Tracks</h2>
+                <p class="sectionPara">Master high-end design principles and modern web architectures. We build architects, not just codders.</p>
+                </div>
+                <div class="sectionCon">
+                    <div class="firstBox">
+                        <h3 class="sectionH3">The Architect Program</h3>
+                        <p class="sectionConPara full-stack">Comprehensive Full-Stack development utilizing the MERN stack and Next.js architectures.</p>
+                    </div>
+                    <div class="firstBox">
+                        <h3 class="sectionH3">UI/UX Mastery</h3>
+                        <p class="sectionConPara figma">Craft minimalist, glassmorphic interfaces and robust design systems using Figma.</p>
+                    </div>
+                    <div class="firstBox web">
+                        <h3 class="sectionH3">Interactive Web Experiences</h3>
+                        <p class="sectionConPara">Build gamified tools, typing engines, and state-driven 3D configurators.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // -----------(delete headerPara)----------------------
+
+        let headerPara = document.querySelector(".headerPara")
+        console.log(headerPara.innerHTML=``);
+
+        // ----------------(delete sectionFirst and change)-------------------
+        let sectionhFirst = document.querySelector(".sectionFirst")
+        console.log(sectionhFirst.innerHTML=`
+        <h2 style="justify-self:center;"><span style="color:#5346d4;">Updated</span> Curriculum</h2>
+        `);
+        
+        // ---------------(target sectioncon para)-----------------------
+        let mern = document.querySelector(".full-stack")
+        console.log(mern.innerHTML=`
+        <p>Full-Stack MERN & Next.js architectures.</p>
+        `);
+        
+        let figma = document.querySelector(".figma")
+        console.log(figma.innerHTML=`
+        <p> Advanced Figma prototyping and design system.
+        `);
+    
+        // -----------------(target Web Experiences)---------------------
+        // let web = document.body.children[1].children[1].children[0].children[1].children[2]
+        let web = document.querySelector(".web")
+        console.log(web.outerHTML=`
+        <div style="border: 2px dashed #4f46e5; border-radius: 12px; padding: 24px; background-color: #ffffff;">
+        <h3> Mind in Tech Junior</h3>
+        <p> A specialized 6-month program building basic computer coordination and creativity.</p>
+        </div>
+        `);
+
+    </script>
+</body>
+</html>
